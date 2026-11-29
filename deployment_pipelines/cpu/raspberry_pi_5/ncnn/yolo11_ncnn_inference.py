@@ -57,16 +57,16 @@ from collections import deque
 _shutdown_requested = False #  a global flag is created
 
 def _request_shutdown(signum, _frame): # _frame is a conventional way to name a parameter that is internal or unused. 
-'''
-# This function allows the inference script to clean up files, cameras, CSVs, etc., 
-before exiting instead of stopping abruptly.
-'''
+    '''
+    # This function allows the inference script to clean up files, cameras, CSVs, etc., 
+    before exiting instead of stopping abruptly.
+    '''
     global _shutdown_requested 
-'''
-# Here global indicates python that we should use global variable named _shutdown_requested and change it's value. 
-# If we don't use global then inside a function, a variable is always treated like a local variable. 
-# We need to explicitly define global only when we are modifying the value of that variable and not when we are just reading that value. 
-'''
+    '''
+    # Here global indicates python that we should use global variable named _shutdown_requested and change it's value. 
+    # If we don't use global then inside a function, a variable is always treated like a local variable. 
+    # We need to explicitly define global only when we are modifying the value of that variable and not when we are just reading that value. 
+    '''
     print(f'\n[INFO] Signal {signum} received. Shutting down gracefully...')
     _shutdown_requested = True
 
@@ -253,23 +253,23 @@ c) image layout expected (RGB or BGR)
 
 
 def preprocess(frame: np.ndarray): 
-'''
-here the argument is frame and this syntax "frame: np.ndarray" is called type hint. 
-It is not enforced at runtime by default so even if we write preprocess(5), it will be valid.
-Its mainly for documentation and better code readability. 
-We can use it for any data type like, "frame: int" or "frame: float", etc.
+    '''
+    here the argument is frame and this syntax "frame: np.ndarray" is called type hint. 
+    It is not enforced at runtime by default so even if we write preprocess(5), it will be valid.
+    Its mainly for documentation and better code readability. 
+    We can use it for any data type like, "frame: int" or "frame: float", etc.
 
-This is necessary becaue in future when we will use, "frame = cv2.imread(image.-jpg)"
-here OpenCV image is stored as a NumPy array of type uint8 whose shape is (height, width, channels(BGR)).
-so we can say that openCV internally uses NumPy. 
-'''
+    This is necessary becaue in future when we will use, "frame = cv2.imread(image.-jpg)"
+    here OpenCV image is stored as a NumPy array of type uint8 whose shape is (height, width, channels(BGR)).
+    so we can say that openCV internally uses NumPy. 
+    '''
     h, w = frame.shape[:2]
     scale  = min(INPUT_W / w, INPUT_H / h)
     new_w, new_h = round(w * scale), round(h * scale)
     resized = cv2.resize(frame, (new_w, new_h))
-'''
-This ensures that our image fits inside the dimensions expected by the model while preserving aspect ratio.
-'''
+    '''
+    This ensures that our image fits inside the dimensions expected by the model while preserving aspect ratio.
+    '''
 
     pad_top    = (INPUT_H - new_h) // 2
     pad_bottom =  INPUT_H - new_h - pad_top # This is necessary for the case when (INPUT_H - new_h) is float. 
@@ -279,61 +279,61 @@ This ensures that our image fits inside the dimensions expected by the model whi
     padded = cv2.copyMakeBorder(resized,
                                 pad_top, pad_bottom, pad_left, pad_right,
                                 cv2.BORDER_CONSTANT, value=(114, 114, 114))
-'''
-Here cv2.copyMakeBorder() needs to know how the new border pixels should be filled. 
-The argument cv2.BORDER_CONSTANT means fill the added border with a constant value. The
-constant value is specified by value=(114, 114, 114). Here we gave a tuple as argument 
-instead of a single value because we need to fill the frame with three channel values. 
+    '''
+    Here cv2.copyMakeBorder() needs to know how the new border pixels should be filled. 
+    The argument cv2.BORDER_CONSTANT means fill the added border with a constant value. The
+    constant value is specified by value=(114, 114, 114). Here we gave a tuple as argument 
+    instead of a single value because we need to fill the frame with three channel values. 
 
-Other arguments are cv2.BORDER_REPLICATE or cv2.BORDER_REFLECT. 
+    Other arguments are cv2.BORDER_REPLICATE or cv2.BORDER_REFLECT. 
 
-What type of argument and for cv2.BORDER_CONSTANT what color to use for filling this depends
-on training code. We should match training preprocessing as the model has learned to see such borders.
+    What type of argument and for cv2.BORDER_CONSTANT what color to use for filling this depends
+    on training code. We should match training preprocessing as the model has learned to see such borders.
 
-(114, 114, 114) gives a gray color. 
+    (114, 114, 114) gives a gray color. 
 
-This section of preprocessing is called letterboxing.
-'''
+    This section of preprocessing is called letterboxing.
+    '''
 
     rgb = cv2.cvtColor(padded, cv2.COLOR_BGR2RGB)  
-'''
-OpenCV loads images as B G R but most deep learning models expect R G B hence the 
-above command swaps channels. 
-'''
+    '''
+    OpenCV loads images as B G R but most deep learning models expect R G B hence the 
+    above command swaps channels. 
+    '''
 
     # from_pixels: HWC uint8 → ncnn.Mat (CHW float), pixel_type=PIXEL_RGB
     mat_in = ncnn.Mat.from_pixels(rgb, ncnn.Mat.PixelType.PIXEL_RGB,
                                   INPUT_W, INPUT_H)
-'''
-The purpose of this function is to convert the numpy ndarray image into an NCNN tensor (ncnn.Mat)
+    '''
+    The purpose of this function is to convert the numpy ndarray image into an NCNN tensor (ncnn.Mat)
 
-We give our numpy image (rgb) as argument which has shape (height, width, number of 
-channels) and dtype (uint8). Also the layout of our image shape is HWC.
+    We give our numpy image (rgb) as argument which has shape (height, width, number of 
+    channels) and dtype (uint8). Also the layout of our image shape is HWC.
 
-Then we tell that the image is in RGB format by giving the argument ncnn.Mat.PixelType.PIXEL_RGB.
+    Then we tell that the image is in RGB format by giving the argument ncnn.Mat.PixelType.PIXEL_RGB.
 
-Then we give input image height and width as arguments. 
+    Then we give input image height and width as arguments. 
 
-We need to give all these details because from_pixels() is part of NCNN's C++ API design where
-the function is meant to work with raw pixel buffers and so it can't access metadata like NumPy provides. 
+    We need to give all these details because from_pixels() is part of NCNN's C++ API design where
+    the function is meant to work with raw pixel buffers and so it can't access metadata like NumPy provides. 
 
-After all these arguments the conversion that happens is, 
-NumPy Array - Shape: (640, 640, 3) - Layout: HWC - Type: uint8
-ncnn.Mat - Shape: (3, 640, 640) - Layout: CHW - Type: float
+    After all these arguments the conversion that happens is, 
+    NumPy Array - Shape: (640, 640, 3) - Layout: HWC - Type: uint8
+    ncnn.Mat - Shape: (3, 640, 640) - Layout: CHW - Type: float
 
-This is necessary because NCNN inference expects an object of type ncnn.Mat and not numpy.ndarray
-'''
+    This is necessary because NCNN inference expects an object of type ncnn.Mat and not numpy.ndarray
+    '''
     # Normalise to [0, 1]: x = (x - mean) * norm  →  mean=0, norm=1/255
     mean_vals = [0.0, 0.0, 0.0]
     norm_vals = [1 / 255.0, 1 / 255.0, 1 / 255.0]
     mat_in.substract_mean_normalize(mean_vals, norm_vals)
 
     return mat_in, scale, pad_left, pad_top
-'''
-We return these 4 values because they are used later to convert model outputs back to original coordinates.
-For example, 
-Original Image -> Resize by scale -> Add padding -> Model prediction -> Remove padding -> Divide by scale -> original coordinates
-'''
+    '''
+    We return these 4 values because they are used later to convert model outputs back to original coordinates.
+    For example, 
+    Original Image -> Resize by scale -> Add padding -> Model prediction -> Remove padding -> Divide by scale -> original coordinates
+    '''
 
 #-----------------------------------------------------------------------------------------------
 
@@ -355,15 +355,15 @@ Original Image -> Resize by scale -> Add padding -> Model prediction -> Remove p
 
 def postprocess(raw: np.ndarray, scale, pad_left, pad_top,
                 orig_w, orig_h, conf_thresh, iou_thresh):
-'''
-This function takes inputs as,
-raw -> direct ouput from NCNN Model
-scale -> scaling factor used during preprocessing
-pad_left, pad_top -> padding added during letterboxing
-orig_w, orig_h -> original image dimensions
-conf_thresh -> confidence threshold
-iou_thresh -> IoU threshold for NMS
-'''
+    '''
+    This function takes inputs as,
+    raw -> direct ouput from NCNN Model
+    scale -> scaling factor used during preprocessing
+    pad_left, pad_top -> padding added during letterboxing
+    orig_w, orig_h -> original image dimensions
+    conf_thresh -> confidence threshold
+    iou_thresh -> IoU threshold for NMS
+    '''
     out = raw[0]                            # raw.shape = (1, 84, 8400) and out.shape = (84, 8400)
     box_data     = out[:4, :]               # box_data.shape = (4, 8400) contains row0 -> cx, row1 -> cy, row2 -> w, row3 -> h
     class_scores = out[4:4 + num_classes, :] # class_scores.shape = (80, 8400) contains person score, bicycle score, ..., toothbrush score
@@ -372,15 +372,15 @@ iou_thresh -> IoU threshold for NMS
     class_ids   = class_scores.argmax(axis=0)  # class_ids.shape = (8400,) finds the index/row number of class having max confidence score in each column
     confidences = class_scores.max(axis=0)     # confidences.shape = (8400,) finds the value of maximum confidence score in each column
 
-'''
-So after this instead of keeping all 80 class scores, we are just keeping highest class score
-'''
+    '''
+    So after this instead of keeping all 80 class scores, we are just keeping highest class score
+    '''
     # Early filter — avoids looping over thousands of weak anchors
     mask = confidences >= conf_thresh
-'''
-if confidences = [0.91, 0.12, 0.83, 0.05, 0.30] and conf_thresh = 0.25 then, 
-mask = [True, False, True, False, True]
-'''
+    '''
+    if confidences = [0.91, 0.12, 0.83, 0.05, 0.30] and conf_thresh = 0.25 then, 
+    mask = [True, False, True, False, True]
+    '''
     if not mask.any(): # executes if there is no True value in mask
         return []
 
@@ -394,25 +394,25 @@ mask = [True, False, True, False, True]
     cy = (cy - pad_top)  / scale
     bw /= scale
     bh /= scale
-    
-'''
-cx → horizontal center coordinate of the box (distance in pixels from the left boundary of the image to the center of the box.)
-cy → vertical center coordinate of the box (distance in pixels from the top boundary of the image to the center of the box.)
-w  → width of the box
-h  → height of the box
-Above we are just reversing the operations that we did during pre-processing. 
-'''
+
+    '''
+    cx → horizontal center coordinate of the box (distance in pixels from the left boundary of the image to the center of the box.)
+    cy → vertical center coordinate of the box (distance in pixels from the top boundary of the image to the center of the box.)
+    w  → width of the box
+    h  → height of the box
+    Above we are just reversing the operations that we did during pre-processing. 
+    '''
 
     xmins = np.clip(cx - bw / 2, 0, orig_w - 1).astype(int)
     ymins = np.clip(cy - bh / 2, 0, orig_h - 1).astype(int)
     xmaxs = np.clip(cx + bw / 2, 0, orig_w - 1).astype(int)
     ymaxs = np.clip(cy + bh / 2, 0, orig_h - 1).astype(int)
 
-'''
-# Above we are converting center formats to corners because YOLO predicts: (cx, cy, w, h) but OpenCV drawing functions need: (xmin, ymin, xmax, ymax)
-# Also we are using np.clip to restrict the coordinates between 0 and original width - 1.
-# Further .astype(int) converts the coordinates into integers. 
-'''
+    '''
+    # Above we are converting center formats to corners because YOLO predicts: (cx, cy, w, h) but OpenCV drawing functions need: (xmin, ymin, xmax, ymax)
+    # Also we are using np.clip to restrict the coordinates between 0 and original width - 1.
+    # Further .astype(int) converts the coordinates into integers. 
+    '''
     # cv2.dnn.NMSBoxes wants boxes as [x, y, width, height]
     boxes_xywh = [[int(x), int(y), int(x2 - x), int(y2 - y)]
                   for x, y, x2, y2 in zip(xmins, ymins, xmaxs, ymaxs)]

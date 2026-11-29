@@ -4,7 +4,7 @@
 
 - Clone the repo in your local folder.
 - Open the scripts folder, navigate inside to the deployment setting you want to execute.
-- Open the bash script and modify the arguments as per need or let them be as is. Refer to readme.md fo this particular deployment setting from the deployment_pipelines folder. 
+- Open the bash script and modify the arguments as per need or let them be as is. Refer to readme.md for this particular deployment setting from the deployment_pipelines folder. 
 - Finally run the bash script using the command `bash run_inference.sh`.
 
 ## aiml_models

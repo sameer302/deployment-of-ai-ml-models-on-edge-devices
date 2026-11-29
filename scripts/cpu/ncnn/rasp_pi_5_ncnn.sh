@@ -27,7 +27,7 @@ timeout --foreground --signal=SIGTERM $TIME_DURATION python yolo11_ncnn_inferenc
     --log-inference-latency \
     --log-fps \
     --log-inference-fps \
-    --csv-path /home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/deployment_pipelines/cpu/raspberry_pi_5/ncnn/yolo11_ncnn_metrics_temp.csv \
+    --csv-path /home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/deployment_pipelines/cpu/raspberry_pi_5/ncnn/yolo11_ncnn_metrics_temp.csv
     # --frame-window-size 30
     # --display 640x360 \
     # --record
