@@ -16,7 +16,7 @@ unchanged): torch 2.14.1+cpu, torchvision 0.29.1+cpu (CPU wheels from download.p
 python3 -m venv venv_torch
 venv_torch/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 venv_torch/bin/pip install -r requirements_cpu.txt
-cd segmentation/semantic/01_fcn/fcn8_resnet18 && ../../../../venv_torch/bin/python onnx_to_pytorch.py
+cd layerwise_memory_profiling/segmentation/semantic/01_fcn/fcn8_resnet18 && ../../../../../venv_torch/bin/python onnx_to_pytorch.py
 ```
 
 ## Result (`run_20261026_183919/verify.json`)

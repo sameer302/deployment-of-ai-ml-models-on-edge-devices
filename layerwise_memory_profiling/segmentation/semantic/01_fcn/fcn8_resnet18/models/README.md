@@ -23,7 +23,7 @@ See `../results/onnx_to_pytorch/README.md`.
 1. Open the Model Explorer page above, find `fcn8_resnet_v1_18`, and download the ONNX file.
 2. Copy it into this folder (from your PC):
    ```bash
-   scp fcn8_resnet_v1_18.onnx sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/segmentation/semantic/01_fcn/fcn8_resnet18/models/
+   scp fcn8_resnet_v1_18.onnx sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/layerwise_memory_profiling/segmentation/semantic/01_fcn/fcn8_resnet18/models/
    ```
 3. Verify it is the same file used for the results in `../results/`:
    ```bash

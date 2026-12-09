@@ -6,3 +6,6 @@ __pycache__/
 # README that documents them, see .deck_work/README.md
 .deck_work/*
 !.deck_work/README.md
+
+# HailoRT writes hailort.log into whatever folder a Hailo program is started from
+hailort.log

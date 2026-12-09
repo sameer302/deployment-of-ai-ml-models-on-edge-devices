@@ -1,7 +1,7 @@
 """Plot the outputs of run_eval.py into slide-ready PNGs + a summary table CSV.
 
 Usage (from repo root):
-  venv_cpu/bin/python segmentation/semantic/01_fcn/fcn8_resnet18/plot_results.py <results_dir>
+  venv_cpu/bin/python layerwise_memory_profiling/segmentation/semantic/01_fcn/fcn8_resnet18/plot_results.py <results_dir>
 """
 import csv
 import json

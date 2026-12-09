@@ -24,10 +24,10 @@ Dataset files are not committed to git (size, and licences that forbid redistrib
    ```
    ```bash
    # on the Pi
-   mkdir -p ~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/segmentation/datasets/cityscapes/{leftImg8bit,gtFine}
+   mkdir -p ~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/layerwise_memory_profiling/segmentation/datasets/cityscapes/{leftImg8bit,gtFine}
    # on the PC, from the folder with the unzipped data
-   scp -r leftImg8bit/val sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/segmentation/datasets/cityscapes/leftImg8bit/
-   scp -r gtFine/val      sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/segmentation/datasets/cityscapes/gtFine/
+   scp -r leftImg8bit/val sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/layerwise_memory_profiling/segmentation/datasets/cityscapes/leftImg8bit/
+   scp -r gtFine/val      sameer@<pi-address>:~/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/layerwise_memory_profiling/segmentation/datasets/cityscapes/gtFine/
    ```
 3. Verify it is the same copy used for the results (run from `datasets/cityscapes/`):
    ```bash

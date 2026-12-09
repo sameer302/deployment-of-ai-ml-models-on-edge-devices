@@ -8,7 +8,7 @@ Writes to --out-dir:
   summary.json       mIoU, pixel accuracy, latency stats (mean/std/p50/p95), FPS, platform stats, environment
 
 Usage (from repo root):
-  venv_cpu/bin/python segmentation/semantic/01_fcn/fcn8_resnet18/run_eval.py --num-images 500 --threads 4
+  venv_cpu/bin/python layerwise_memory_profiling/segmentation/semantic/01_fcn/fcn8_resnet18/run_eval.py --num-images 500 --threads 4
 """
 import argparse
 import csv
