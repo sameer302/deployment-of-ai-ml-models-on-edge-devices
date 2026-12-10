@@ -156,7 +156,7 @@ The Pi 5 has no CUDA GPU, so we use the fastest CPU runtime for YOLO on the Pi.
 Derived per frame: cycle_time_ms = t6 − previous t6; fps = 1000 / cycle_time_ms; e2e_latency_ms = t6 − t1;
 per-stage times. t6 is when the frame is handed to the window system, not light leaving the screen.
 
-## 6. Clock of SensorTimestamp (to be measured)
+## 6. Clock of SensorTimestamp (measured 2026-12-10)
 
 Expectation: CLOCK_MONOTONIC. Evidence so far: Picamera2's own `flush` code compares `SensorTimestamp`
 directly with `time.monotonic_ns()`. To confirm: capture ~20 frames, check that
@@ -311,8 +311,12 @@ variant, with the paper's Xavier v3 pair (163 / 1070 ms) as a reference. Plus a 
 - [x] Connect the camera; list its modes (2026-12-10, OV5647)
 - [x] Clock check (§6)
 - [x] Build `infer.py`, `run.sh`, README; test runs (default and on-demand), 2026-12-10, see §11
-- [ ] Measured sessions with the performance-analysis tool; graph; final document
-- [ ] Repeat in good light (exposure was 33 ms = whole frame period in the test)
+- [x] Main grid of 6 settings hand-tested (§12); Fig. 1-style graph made (§8), 2026-12-10
+- [ ] Repeat the runs with the performance-analysis tool (measured sessions), in good light
+      (exposure was 33 ms = whole frame period in the hand tests)
+- [ ] Solution-part graph (queue=False, on-demand) when the paper reading reaches that section
+- [ ] Later: `--fetch-offset-ms` (zero-slack), multi-stage pipeline / multiprocessing (§13)
+- [ ] Final document from this file
 
 ## 11. First hand tests (2026-12-10)
 
@@ -401,3 +405,22 @@ pipeline). Expectations to test:
 - Cores: 4 cores, ncnn uses 4 threads. Extra stage workers compete with inference; the split of cores
   (e.g. ncnn 3 threads + 1 core for the rest, `taskset`) is part of the experiment. Memory contention is
   the paper's third effect (contention-free pipeline).
+
+## Daily log
+
+### 2026-12-10
+- Camera connected: OV5647, modes 640×480 @ 62.5 … 2592×1944 @ 15.6 fps (§6).
+- Clock check: `SensorTimestamp` is CLOCK_MONOTONIC (arrival − SensorTimestamp ≈ 15.7 ms, steady); confirmed in
+  the Picamera2 manual, the RP1 CFE driver and the libcamera RPi pipeline. It marks the start of readout
+  (frame-start interrupt), not start of exposure; libcamera's generic definition says otherwise (§6).
+- Explained the lifetime of a frame (exposure → readout → ISP → Picamera2 → script) and why part of each frame
+  period is spent in reset; frame period vs exposure and their effect on latency (§6).
+- Built `infer.py`, `run.sh`, README; all t1–t6 plus wait/held/blocked times, exposure and frame duration per
+  frame; A4-compliant CSV (§5, §11).
+- Paper check: on-demand does not raise the cycle time in R-TOD because Darknet fetches in a parallel thread.
+  Added `--parallel-fetch` (Darknet structure). Found ncnn holds the Python GIL during inference (§12).
+- Hand-tested 3 capture settings × 2 structures (§12). Key result: the paper-like gap appears with the
+  parallel-fetch structure (e2e 219 vs cycle 94 ms), not from Picamera2 buffering (serial: 127 vs 93 ms).
+- Graph scope decision: each graph follows the paper section being reproduced; Fig. 1 = problem only (§8).
+  Figure stored in this folder's `figures/`; `plot_fig1.py` regenerates it.
+- Committed and pushed to `main` (fd921d8, 1805a4c).
