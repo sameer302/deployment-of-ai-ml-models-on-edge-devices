@@ -4,7 +4,7 @@
 Fig. 1 of the paper only introduces the problem (before any fix), so by default this plots the two
 "problem" settings: serial and parallel fetch, both with Picamera2's default queue=True.
 The newest CSV of each variant in logs/ is used; warm-up frames are skipped.
-The PNG goes to the repo-level figures/ folder.
+The PNG goes to figures/ next to this script.
 
     python3 plot_fig1.py                                   # default + default_par
     python3 plot_fig1.py --variants default noqueue ...    # other variants (later, for the solution part)
@@ -21,7 +21,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 LABELS = {
     "default": "Serial\n(queue=True)",
@@ -53,7 +52,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--variants", nargs="+", default=["default", "default_par"])
     p.add_argument("--skip", type=int, default=5, help="warm-up frames to skip (default 5)")
-    p.add_argument("--out", default=os.path.join(REPO, "figures", "rtod_jang_rtss2020",
+    p.add_argument("--out", default=os.path.join(HERE, "figures",
                                                  f"fig1_cycle_vs_e2e_{date.today()}.png"))
     p.add_argument("--note", default="Raspberry Pi 5 (CPU), YOLO11n NCNN FP16, 4 threads; OV5647 640x480 @ 30 fps; "
                                      "display on; hand test, dim room (exposure 33 ms)")

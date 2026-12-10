@@ -287,9 +287,9 @@ problem (3 platforms × YOLO v2/v3/v4, before any fix). We have one platform and
 Pi 5 + YOLO11n with the two "problem" settings: serial and parallel fetch, both `queue=True`. The
 `queue=False` and on-demand settings belong to the solution part of the paper and get their own graph when
 we reach it. Accelerator platforms (e.g. Hailo) may be added later as more "platforms".
-Made: `figures/rtod_jang_rtss2020/fig1_cycle_vs_e2e_2026-12-10.png` by `plot_fig1.py` (serial 93 / 127 ms,
-parallel 94 / 219 ms, hand-test data). Plain means; no SD bars, as in the paper. Repo-level `figures/`
-holds all our graphs from now on.
+Made: `figures/fig1_cycle_vs_e2e_2026-12-10.png` by `plot_fig1.py` (serial 93 / 127 ms,
+parallel 94 / 219 ms, hand-test data). Plain means; no SD bars, as in the paper. Figures live in this project's own
+`figures/` folder (user decision 2026-12-10: no common repo-level figures folder).
 
 Original plan (kept for reference):
 

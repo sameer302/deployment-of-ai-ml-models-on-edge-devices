@@ -27,6 +27,8 @@ Check the camera before running: `rpicam-hello --list-cameras` must list camera 
 | `run.sh` | `cd` here, set `DISPLAY=:0` (+ `XDG_RUNTIME_DIR`, `QT_QPA_PLATFORM=xcb`), activate `venv_vision`, `exec infer.py "$@"`; optional `CORES=1-3` pins with `taskset` |
 | `NOTES.md` | running log of the discussion, measurements and decisions (basis for the final report) |
 | `logs/` | one CSV per run, `rtod_<variant>_run<PROFILER_RUN or manual>_<start time>.csv`, never overwritten |
+| `plot_fig1.py` | Fig. 1-style graph (mean cycle time vs e2e latency per setting) from the newest CSV of each variant in `logs/`; `--variants` picks the settings |
+| `figures/` | graphs of this project, e.g. [`fig1_cycle_vs_e2e_2026-12-10.png`](figures/fig1_cycle_vs_e2e_2026-12-10.png) (serial and parallel fetch, `queue=True`) |
 
 ## Timestamps (same points as the paper)
 
