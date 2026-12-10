@@ -7,6 +7,7 @@ AI/ML work on the Raspberry Pi 5, in three sections that share one model store a
 | [`layerwise_memory_profiling/`](layerwise_memory_profiling/) | Layer-by-layer memory and latency profiling of models on the Pi 5. First model: FCN-8s ResNet-18 semantic segmentation (`segmentation/`). |
 | [`bottleneck_analysis/`](bottleneck_analysis/) | Reproducing findings from papers on where time goes in edge inference pipelines, one folder per paper. First: R-TOD (Jang et al., RTSS 2020). |
 | [`deployment_trials/`](deployment_trials/) | Trying which models run on which accelerator / runtime on the Pi 5. The goal is "does it deploy, and how", not careful benchmarking. |
+| [`figures/`](figures/) | All graphs made from our measurements, one subfolder per project. |
 | `lecture/` | Lecture material: backend comparison (PyTorch / ONNX Runtime / NCNN / Hailo) and live-camera demos. Not committed yet. |
 
 Platform-level profiling (CPU, memory, thermal, power, accelerator monitoring) lives in the separate
