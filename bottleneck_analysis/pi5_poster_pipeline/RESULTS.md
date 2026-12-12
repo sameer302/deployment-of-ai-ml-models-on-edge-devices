@@ -52,7 +52,7 @@ NPU busy fraction rose from 0.53 to 0.75.
 |---|---|
 | `fig1_gap` | Vendor 157, NPU alone 78, live baseline 36, live optimized 50 FPS; camera ceiling 50 FPS dashed |
 | `fig2_stages` | Time per frame by stage, baseline against optimized (table: `fig2_stage_table.csv`) |
-| `fig3_staircase` | Baseline, + threads (O2), + ISP resize (O1): FPS, and latency mean with p99 (Phase 3 session) |
+| `fig3_staircase` | Baseline, + threads (O2), + ISP resize (O1): FPS, and latency mean with p99 (final run; O2 step from Phase 3) |
 | `fig3D_cpu_thread_sweep` | Optional side panel: CPU-only FPS and latency against thread count, PyTorch and NCNN |
 
 Suggested caption note for Fig 3: O4 (newest frame only) and O3 (asynchronous NPU calls) were tested and
@@ -95,16 +95,32 @@ binned, measured 50.0 FPS), exposure fixed at 15 ms, output on an HDMI monitor. 
 mean of 3 to 5 runs (5 s warm-up + 20 s measured); error bars are sd across runs. Latency is measured from
 the sensor timestamp to the frame being displayed.
 
+Colour code in all three figures: blue = optimized pipeline, grey = baseline or reference. In Fig 2,
+orange marks frame waiting, the cost the optimization removed.
+
 - **Fig 1.** Throughput of YOLOv11n on the Hailo-8L. Vendor value from the Hailo Model Zoo (Intel i5 PC host,
   PCIe Gen3 x4, no camera). NPU alone: `hailortcli benchmark` on the Pi 5 (x1 link; 45.4 FPS when the link
-  is forced to Gen2). Live pipeline: camera to display. Dashed line: measured camera ceiling, 50 FPS.
-- **Fig 2.** Mean time per frame by stage. Readout + ISP + copy (23.3 ms) is the camera's minimum,
-  measured in a capture-only loop; buffer wait is time a ready frame waits for the pipeline. Blue: the
-  slowest processing stage (NPU, 14.9 ms = 11.5 ms hardware + host overhead). Optimized pipeline:
-  pipelined threads + ISP resize; ISP output 640x480.
+  is forced to Gen2). Live pipeline: camera to display. Percentages: change from the bar above.
+  Dashed line: measured camera ceiling, 50 FPS.
+- **Fig 2.** Mean time per frame by stage. Readout + ISP (23.3 ms) is the camera's minimum (sensor readout,
+  ISP and copy), measured in a capture-only loop. Frame waiting is time a ready frame waits for the
+  pipeline: 16.8 ms in the baseline, 0.2 ms after optimization. Other CPU = pre-processing + queue to NPU +
+  post-processing. NPU = 11.5 ms hardware + host overhead. Display = drawing boxes and showing the frame.
+  Optimized pipeline: pipelined threads + ISP resize (ISP output 640x480). Values come from the per-stage
+  timing runs, so the totals (64.8 and 44.8 ms) differ from the latency in Fig 3 (64.5 and 45.0 ms) by up to
+  0.3 ms: same configurations, different runs.
 - **Fig 3.** Effect of each kept change, added in turn. O2: capture, NPU and display in separate threads.
-  O1: resize in the camera ISP instead of the CPU. Bars: mean latency; black ticks: p99. O4 (newest frame
-  only) and O3 (asynchronous NPU calls) were tested and reverted (under 1% change). All steps measured in
-  one session.
+  O1: resize in the camera ISP instead of the CPU. Bars: mean latency; black ticks: p99. Percentages: change
+  against the baseline. O4 (newest frame only) and O3 (asynchronous NPU calls) were tested and reverted
+  (under 1% change). Baseline and final from the final confirmation run; the O2 step from the Phase 3
+  session (the only run of O2 alone).
 - **Fig 3-D (optional).** YOLOv11n on the Pi 5 CPU only, fixed images (no camera), against thread count.
   Best: NCNN 12.9 FPS, PyTorch 3.6 FPS, both at 4 threads (the core count).
+
+## Number consistency
+
+Every number comes from `data/summary.csv`. FPS and latency for baseline and optimized (Fig 1, Fig 3, the
+headline numbers 36.1 → 50.0 FPS, 64.5 → 45.0 ms mean, 74.7 → 47.3 ms p99) are from the final confirmation
+run. Fig 2's stage times are from the per-stage timing runs (B0_heavy in Phase 2, FINAL_heavy in the final
+run), whose totals are 64.8 and 44.8 ms; the caption says so.
+

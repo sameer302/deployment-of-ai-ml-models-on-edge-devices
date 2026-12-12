@@ -334,3 +334,13 @@ figures scale up on the poster). Fig 1: values beside each bar end, ceiling labe
 colour per stage with a legend, values inside segments >= 3 ms, smaller stages listed under their own bar,
 frame waiting hatched. Fig 3: latency mean and p99 as side-by-side bars with a legend, one-decimal values.
 Fig 3 uses the Phase 3 session (baseline 64.4 ms); the text quotes the final run (64.5 ms).
+
+### Figures regenerated to the poster spec (user, 2026-12-12)
+Print size 13x3.6 / 12x4 / 12.5x3.7 in, 300 dpi, all text 22 pt, saved without cropping. Blue = optimized,
+grey = baseline/reference in every figure. Fig 1: two-line bar labels, step changes (-50%, -54%, +39%).
+Fig 2: pre + queue + post merged into "Other CPU", "Frame waiting" highlighted orange (16.8 -> 0.2 ms), NPU
+grey, one-row legend, "small stages" rows removed, "Draw + display" shortened to "Display". Fig 3: mean
+latency bars (grey, grey, blue) with black p99 ticks, % change on final bars, x labels "+ O2 threads",
+"+ O1 ISP resize". Consistency: Fig 1 and Fig 3 baseline/final now from the final run (64.5 / 74.7 ->
+45.0 / 47.3 ms); Fig 3's O2 step from phase3; Fig 2 from the heavy (per-stage) runs, totals 64.8 / 44.8,
+stated in the caption material (RESULTS.md). Fig 3-D unchanged.

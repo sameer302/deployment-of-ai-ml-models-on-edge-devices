@@ -260,6 +260,12 @@ higher, but the wait is under about 1 ms either way.
 
 Fig 3 caption should state that O4 and O3 were tested and reverted (no significant effect).
 
+**Why the same quantity shows slightly different values.** Baseline mean latency is 64.5 ms in the final
+run, 64.4 ms in the Phase 3 session and 64.8 ms in Fig 2. These are separate runs of the same configuration;
+Fig 2 comes from the per-stage timing runs, whose stage times add up to 64.8 ms. The poster quotes the final
+run everywhere (Fig 1, Fig 3 and the headline numbers), and the Fig 2 caption states that its totals come
+from the per-stage runs and differ by up to 0.3 ms.
+
 ## 11. Questions to expect at the poster
 
 *Why not just use the vendor's number?* It was measured on a PC with a PCIe x4 link and no camera. On the

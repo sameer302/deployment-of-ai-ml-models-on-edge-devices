@@ -1,6 +1,6 @@
 # figures
 
-Poster figures, each as PDF (vector) and PNG (300 dpi), drawn by `../scripts/plots.py` from
+Poster figures, each as PDF (vector) and PNG (300 dpi, Fig 1-3 at print size with 22 pt text), drawn by `../scripts/plots.py` from
 `../data/summary.csv` and the raw run files (`python3 ../scripts/plots.py` redraws all of them).
 
 | File | Content |
