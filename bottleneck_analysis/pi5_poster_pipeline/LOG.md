@@ -327,3 +327,10 @@ post 0.47, draw + display 4.46; NPU busy 0.75. The floor comes from the 1296x972
 the final pipeline outputs 640x480, so its true floor may be slightly lower and its wait slightly higher.
 Either way the wait is under about 1 ms. Profiler overhead for FINAL not measurable (heavy 0.23 ms faster).
 Final figures drawn (`plots.py`): fig1_gap, fig2_stages (rows respaced), fig3_staircase, fig3D. `RESULTS.md` written.
+
+### Figure restyle (user request 2026-12-12)
+Text reduced to 10-12 pt at 24 cm width (protocol asked >= 18 pt at 33 cm; deviation by user request, the
+figures scale up on the poster). Fig 1: values beside each bar end, ceiling label beside its line. Fig 2: one
+colour per stage with a legend, values inside segments >= 3 ms, smaller stages listed under their own bar,
+frame waiting hatched. Fig 3: latency mean and p99 as side-by-side bars with a legend, one-decimal values.
+Fig 3 uses the Phase 3 session (baseline 64.4 ms); the text quotes the final run (64.5 ms).

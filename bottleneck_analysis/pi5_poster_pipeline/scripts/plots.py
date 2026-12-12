@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """data/summary.csv -> poster figures in figures/ (PDF vector + PNG 300 dpi).
 
-Style (PROTOCOL.md §4 Phase 4): wide and short, text >= 18 pt at print size, white background, no titles,
+Style (PROTOCOL.md §4 Phase 4, text size reduced to 10-12 pt at 24 cm width on user request): wide and short, white background, no titles,
 units on every axis, one strong colour for "ours / highlighted" and grey for everything else,
 error bars = sd across repeats.
 Fig 3-D shows mean latency only: p99 stays within 10 ms of the mean at every thread count (summary.csv).
@@ -28,7 +28,9 @@ CM = 1 / 2.54
 STRONG = "#257de0"   # highlighted series
 GREY = "#8c8c8c"     # everything else
 INK, INK2 = "#191919", "#666666"
-plt.rcParams.update({"font.size": 18, "axes.labelsize": 18, "xtick.labelsize": 18, "ytick.labelsize": 18,
+FONT, VAL, SMALL = 12, 11, 10   # base, value labels, notes (user request 2026-12-12: smaller text)
+W = 24 * CM                      # figure width; scale up on the poster
+plt.rcParams.update({"font.size": FONT, "axes.labelsize": FONT, "xtick.labelsize": FONT, "ytick.labelsize": FONT,
                      "font.family": "DejaVu Sans", "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.linewidth": 1, "pdf.fonttype": 42})
@@ -64,7 +66,7 @@ def save(fig, name):
 def fig3d():
     s = summary()
     threads = [1, 2, 3, 4, 6, 8]
-    fig, (ax_f, ax_l) = plt.subplots(1, 2, figsize=(33 * CM, 8 * CM), sharex=True)
+    fig, (ax_f, ax_l) = plt.subplots(1, 2, figsize=(W, 6.5 * CM), sharex=True)
     for b, label, color in (("torch", "PyTorch", GREY), ("ncnn", "NCNN", STRONG)):
         rows = [s[f"1C_{b}_t{t}"] for t in threads]
         fps = [val(r, "fps_mean") for r in rows]
@@ -76,12 +78,12 @@ def fig3d():
         ax_l.errorbar(threads, lat, yerr=lat_sd, **kw)
         best = max(range(len(threads)), key=lambda i: fps[i])
         ax_f.annotate(f"{fps[best]:.1f}", (threads[best], fps[best]), textcoords="offset points",
-                      xytext=(0, 12), ha="center", va="bottom", color=INK, fontsize=18,
+                      xytext=(0, 12), ha="center", va="bottom", color=INK, fontsize=VAL,
                       bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
         ax_f.annotate(label, (threads[-1], fps[-1]), textcoords="offset points", xytext=(10, 0),
-                      va="center", color=INK, fontsize=18)
+                      va="center", color=INK, fontsize=SMALL)
         ax_l.annotate(label, (threads[-1], lat[-1]), textcoords="offset points", xytext=(10, 0),
-                      va="center", color=INK, fontsize=18)
+                      va="center", color=INK, fontsize=SMALL)
     ax_f.set_ylabel("Throughput (FPS)")
     ax_l.set_ylabel("Latency (ms)")
     ax_f.set_ylim(0, 16)
@@ -104,38 +106,46 @@ VENDOR_FPS = 157.0   # Hailo Model Zoo, HAILO8L yolov11n, batch 1 (LOG.md, Phase
 def fig1():
     """The gap: vendor vs NPU-only vs live pipeline FPS; camera ceiling as a dashed line."""
     s = summary()
-    bars = [("Vendor benchmark\n(PC host, PCIe Gen3 x4)", VENDOR_FPS, 0, GREY),
-            ("NPU alone, Pi 5\n(PCIe Gen3 x1)", val(s["1B_npu_only"], "fps_mean"), val(s["1B_npu_only"], "fps_sd"), GREY),
-            ("Live pipeline,\nbaseline", val(s["B0_light"], "fps_mean"), val(s["B0_light"], "fps_sd"), GREY)]
-    # Optimized bar: final confirmation run; until it exists, the same configuration from Phase 3 (draft).
+    bars = [("Vendor benchmark (PC host, PCIe Gen3 x4)", VENDOR_FPS, 0, GREY),
+            ("NPU alone on Pi 5 (PCIe Gen3 x1)", val(s["1B_npu_only"], "fps_mean"), val(s["1B_npu_only"], "fps_sd"), GREY),
+            ("Live pipeline, baseline", val(s["B0_light"], "fps_mean"), val(s["B0_light"], "fps_sd"), GREY)]
     opt = s.get("FINAL_light") or s.get("O2O1_light")
     if opt:
-        bars.append(("Live pipeline,\noptimized", val(opt, "fps_mean"), val(opt, "fps_sd"), STRONG))
+        bars.append(("Live pipeline, optimized", val(opt, "fps_mean"), val(opt, "fps_sd"), STRONG))
         print(f"[plots] fig1 optimized bar from {opt['phase']}/{opt['variant']}, baseline from "
               f"{s['B0_light']['phase']}")
     ceiling = val(s[f"1D_ceiling_{MODE}"], "fps_mean")
-    fig, ax = plt.subplots(figsize=(33 * CM, 9 * CM))
+    fig, ax = plt.subplots(figsize=(W, 7 * CM))
     y = list(range(len(bars)))[::-1]
     for yi, (lab, v, sd, c) in zip(y, bars):
-        ax.barh(yi, v, height=0.62, color=c, xerr=sd if sd else None, ecolor=INK2, capsize=3)
-        ax.text(v - 2, yi, f"{v:.0f} FPS", va="center", ha="right", color="white", fontsize=18)
+        ax.barh(yi, v, height=0.6, color=c, xerr=sd if sd else None, ecolor=INK2, capsize=2)
+        ax.text(v + max(sd, 0) + 2, yi, f"{v:.0f} FPS", va="center", ha="left", color=INK, fontsize=VAL,
+                fontweight="bold" if c == STRONG else "normal", zorder=3,
+                bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))
     ax.set_yticks(y)
     ax.set_yticklabels([b[0] for b in bars], color=INK)
-    ax.axvline(ceiling, color=INK, lw=1.5, ls="--")
-    ax.text(ceiling + 1.5, y[0] + 0.45, f"camera ceiling {ceiling:.0f} FPS", color=INK, fontsize=18, va="center")
+    ax.axvline(ceiling, color=INK, lw=1.2, ls="--", zorder=0)
+    ax.text(ceiling + 1.5, len(bars) - 0.4, f"camera ceiling {ceiling:.0f} FPS (1296x972 mode)", color=INK,
+            fontsize=SMALL, ha="left", va="bottom")
     ax.set_xlabel("Throughput (FPS)")
-    ax.set_xlim(0, VENDOR_FPS * 1.18)
-    ax.set_ylim(-0.5, len(bars) - 0.2)
+    ax.set_xlim(0, VENDOR_FPS * 1.15)
+    ax.set_ylim(-0.5, len(bars) - 0.1)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
-    ax.grid(axis="x", color="#e6e6e6", lw=1)
+    ax.grid(axis="x", color="#e6e6e6", lw=0.8)
     ax.set_axisbelow(True)
     fig.tight_layout()
     save(fig, "fig1_gap")
 
 
-STAGES = [("capture_floor", "readout + ISP + copy"), ("buffer_wait", "buffer wait"), ("pre", "pre"),
-          ("queue_to_npu", "queue"), ("npu", "NPU"), ("post", "post"), ("draw_sink", "draw + display")]
+STAGES = [("capture_floor", "Sensor readout + ISP + copy"), ("buffer_wait", "Frame waiting"),
+          ("pre", "Pre-processing"), ("queue_to_npu", "Queue to NPU"), ("npu", "NPU inference"),
+          ("post", "Post-processing"), ("draw_sink", "Draw + display")]
+SHORT = {"capture_floor": "readout", "buffer_wait": "waiting", "pre": "pre-proc.", "queue_to_npu": "queue",
+         "npu": "NPU", "post": "post-proc.", "draw_sink": "draw"}
+# Okabe-Ito based, colour-blind safe; camera stages grey, NPU in the study's strong blue
+STAGE_COL = {"capture_floor": "#7f7f7f", "buffer_wait": "#d0d0d0", "pre": "#E69F00", "queue_to_npu": "#F0E442",
+             "npu": STRONG, "post": "#009E73", "draw_sink": "#CC79A7"}
 
 
 def stage_means(variant):
@@ -179,33 +189,34 @@ def fig2():
         w = csv.DictWriter(f, fieldnames=list(table[0].keys()))
         w.writeheader()
         w.writerows(table)
-    procs = ["pre", "queue_to_npu", "npu", "post", "draw_sink"]
-    fig, ax = plt.subplots(figsize=(33 * CM, 6 * CM if len(rows) == 1 else 10.5 * CM))
-    ys = [i * 1.7 for i in range(len(rows))][::-1]   # row spacing leaves room for names above / notes below
-    shades = ["#bdbdbd", "#d9d9d9"]
+    fig, ax = plt.subplots(figsize=(W, 6 * CM if len(rows) == 1 else 8.5 * CM))
+    ys = [i * 1.25 for i in range(len(rows))][::-1]
     for yi, (lab, m) in zip(ys, rows):
-        slow = max(procs, key=lambda k: m[k])
         left = 0.0
-        for i, (k, name) in enumerate(STAGES):
+        for k, name in STAGES:
             wdt = m[k]
-            c = STRONG if k == slow else shades[i % 2]
-            ax.barh(yi, wdt, left=left, height=0.6, color=c, edgecolor="white", linewidth=2)
-            txt_c = "white" if k == slow else INK
-            if wdt >= 4 and (k != "buffer_wait" or wdt >= 6):
-                ax.text(left + wdt / 2, yi, f"{wdt:.1f}", ha="center", va="center", color=txt_c, fontsize=18)
-                ax.text(left + wdt / 2, yi + 0.42, name, ha="center", va="bottom", color=INK, fontsize=18)
+            ax.barh(yi, wdt, left=left, height=0.55, color=STAGE_COL[k], edgecolor="white", linewidth=1,
+                    hatch="///" if k == "buffer_wait" else None)
+            if wdt >= 3:
+                ax.text(left + wdt / 2, yi, f"{wdt:.1f}", ha="center", va="center", fontsize=VAL,
+                        color="white" if k in ("npu", "capture_floor") else INK)
             left += wdt
-        small = ", ".join(f"{dict(STAGES)[k].replace(chr(10), ' ')} {m[k]:.1f}" for k in ("buffer_wait", "pre", "queue_to_npu", "post") if m[k] < 6)
-        ax.text(left + 1, yi, f"{left:.0f} ms total", va="center", ha="left", color=INK, fontsize=18)
-        ax.text(sum(m[k] for k, _ in STAGES[:2]), yi - 0.42, f"{small} (ms)", va="top", ha="left",
-                color=INK2, fontsize=18)
+        ax.text(left + 1, yi, f"{left:.1f} ms", va="center", ha="left", color=INK, fontsize=VAL,
+                fontweight="bold")
+        small = "  |  ".join(f"{SHORT[k]} {m[k]:.1f}" for k, _ in STAGES if m[k] < 3)
+        ax.text(0, yi - 0.36, f"small stages (ms): {small}", va="top", ha="left", color=INK2, fontsize=SMALL)
     ax.set_yticks(ys)
     ax.set_yticklabels([r[0] for r in rows], color=INK)
-    ax.set_xlabel("Time per frame, sensor readout to display (ms)")
-    ax.set_xlim(0, max(sum(m.values()) for _, m in rows) * 1.2)
-    ax.set_ylim(-0.95, max(ys) + 0.95)
+    ax.set_xlabel("Time per frame, sensor timestamp to display (ms)")
+    ax.set_xlim(0, max(sum(m.values()) for _, m in rows) * 1.13)
+    ax.set_ylim(min(ys) - 0.75, max(ys) + 0.45)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
+    import matplotlib.patches as mpatches
+    handles = [mpatches.Patch(facecolor=STAGE_COL[k], edgecolor="white", hatch="///" if k == "buffer_wait" else None,
+                              label=name) for k, name in STAGES]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False,
+              fontsize=SMALL, handlelength=1.4, columnspacing=1.4)
     fig.tight_layout()
     save(fig, "fig2_stages")
 
@@ -222,36 +233,42 @@ def fig3():
     labs = [lab for _, lab in FIG3_STEPS]
     rows = [s[v] for v, _ in FIG3_STEPS]
     x = list(range(len(rows)))
-    cols = [GREY] * (len(rows) - 1) + [STRONG]
-    fig, (ax_f, ax_l) = plt.subplots(1, 2, figsize=(33 * CM, 10 * CM))
-    # left: throughput
+    fig, (ax_f, ax_l) = plt.subplots(1, 2, figsize=(W, 7.5 * CM), gridspec_kw={"width_ratios": [1, 1.35]})
+    # left: throughput, final step highlighted
     fps = [val(r, "fps_mean") for r in rows]
-    ax_f.bar(x, fps, width=0.62, color=cols, yerr=[val(r, "fps_sd") for r in rows], ecolor=INK2, capsize=3)
+    cols = [GREY] * (len(rows) - 1) + [STRONG]
+    ax_f.bar(x, fps, width=0.6, color=cols, yerr=[val(r, "fps_sd") for r in rows], ecolor=INK2, capsize=2)
     for xi, v in zip(x, fps):
-        ax_f.text(xi, v - 2, f"{v:.1f}", ha="center", va="top", color="white", fontsize=18)
-    ax_f.axhline(ceiling, color=INK, lw=1.5, ls="--")
-    ax_f.text(-0.45, ceiling + 1.5, f"camera ceiling {ceiling:.0f} FPS", color=INK, fontsize=18, va="bottom")
+        ax_f.text(xi, v - 1.5, f"{v:.1f}", ha="center", va="top", color="white", fontsize=VAL)
+    ax_f.axhline(ceiling, color=INK, lw=1.2, ls="--")
+    ax_f.text(len(rows) - 0.5, ceiling + 1, f"camera ceiling {ceiling:.0f} FPS", color=INK, fontsize=SMALL,
+              ha="right", va="bottom")
     ax_f.set_ylabel("Throughput (FPS)")
-    ax_f.set_ylim(0, 65)
-    # right: latency, bar = mean, black tick = p99
+    ax_f.set_ylim(0, 60)
+    # right: latency, mean and p99 side by side per step
     lat = [val(r, "latency_mean_ms_mean") for r in rows]
+    lat_sd = [val(r, "latency_mean_ms_sd") for r in rows]
     p99 = [val(r, "latency_p99_ms_mean") for r in rows]
-    ax_l.bar(x, lat, width=0.62, color=cols, yerr=[val(r, "latency_mean_ms_sd") for r in rows],
-             ecolor=INK2, capsize=3)
-    ax_l.scatter(x, p99, marker="_", s=1800, linewidths=3, color=INK, zorder=3)
+    p99_sd = [val(r, "latency_p99_ms_sd") for r in rows]
+    w = 0.36
+    ax_l.bar([xi - w / 2 for xi in x], lat, width=w, color=STRONG, yerr=lat_sd, ecolor=INK2, capsize=2,
+             label="mean")
+    ax_l.bar([xi + w / 2 for xi in x], p99, width=w, color="#a6c8f0", yerr=p99_sd, ecolor=INK2, capsize=2,
+             label="p99")
     for xi, v, p in zip(x, lat, p99):
-        ax_l.text(xi, v - 2, f"{v:.0f}", ha="center", va="top", color="white", fontsize=18)
-        ax_l.text(xi, p + 2, f"p99 {p:.0f}", ha="center", va="bottom", color=INK, fontsize=18)
+        ax_l.text(xi - w / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", color=INK, fontsize=VAL)
+        ax_l.text(xi + w / 2, p + 1.2, f"{p:.1f}", ha="center", va="bottom", color=INK, fontsize=VAL)
     ax_l.set_ylabel("Latency (ms)")
-    ax_l.set_ylim(0, 90)
+    ax_l.set_ylim(0, 88)
+    ax_l.legend(loc="upper right", frameon=False, fontsize=SMALL, ncol=2, handlelength=1.2)
     for ax in (ax_f, ax_l):
         ax.set_xticks(x)
         ax.set_xticklabels(labs, color=INK)
         ax.tick_params(axis="x", length=0)
         ax.set_xlim(-0.55, len(rows) - 0.45)
-        ax.grid(axis="y", color="#e6e6e6", lw=1)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.8)
         ax.set_axisbelow(True)
-    fig.tight_layout(w_pad=3)
+    fig.tight_layout(w_pad=2.5)
     save(fig, "fig3_staircase")
 
 
