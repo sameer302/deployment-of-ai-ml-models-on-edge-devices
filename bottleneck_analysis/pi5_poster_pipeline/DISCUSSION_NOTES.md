@@ -289,3 +289,18 @@ is constant.
 
 *Limitations.* One model (YOLOv11n), one camera (OV5647), one fixed office scene, Python pipeline, ambient
 temperature not recorded, runs shortened to 5 s warm-up plus 20 s measured (user decision).
+
+## 12. Repository and attribution
+
+The study is in the public GitHub repository `sameer302/deployment-of-ai-ml-models-on-edge-devices`
+(folder `bottleneck_analysis/pi5_poster_pipeline/`), including scripts, raw data, figures and these notes.
+The repository was renamed to lower case on GitHub, and the local remote URL was updated to match.
+
+Every commit is authored by the user. Commits made with Claude Code's help end with a
+`Co-Authored-By: Claude` line, which is why GitHub lists Claude as a contributor. Two options were
+considered: stop adding the line, or also remove it from the 11 earlier commits by rewriting history and
+force-pushing. The user decided (2026-12-12) to keep Claude as co-author, so the line stays on new
+commits and the history is unchanged.
+
+The Phase 0 sanity frame (`figures/sanity_frame.jpg`) shows an identifiable person, so it is kept on the
+Pi only and listed in `.gitignore` (documented in `figures/README.md`).
