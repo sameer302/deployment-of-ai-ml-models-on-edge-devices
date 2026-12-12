@@ -263,9 +263,20 @@ Fig 3 caption should state that O4 and O3 were tested and reverted (no significa
 **Why the same quantity shows slightly different values.** Baseline mean latency is 64.5 ms in the final
 run (headline numbers and Fig 1), 64.4 ms in Fig 3 (all steps from the Phase 3 session) and 64.8 ms in
 Fig 2 (per-stage timing runs, whose stage times add up to 64.8 ms). These are separate runs of the same
-configuration and agree within 0.4 ms. A version of the figures that took every number from the final run
-(22 pt text, one colour code) was tried on 2026-12-12 and reverted at the user's request because the earlier
-figures read better; the captions state each figure's source instead.
+configuration and agree within 0.4 ms.
+
+**Figure versions tried.** The figures went through three versions on 2026-12-12:
+
+| Version | Commit | What changed | Outcome |
+|---|---|---|---|
+| First drafts | `900c101` | 18 pt text at 33 cm width; labels overlapped and were hard to match to bars | replaced |
+| Restyle | `8ac87f4` | 10 to 12 pt at 24 cm width; Fig 1 values beside each bar; Fig 2 one colour per stage with a legend, small stages listed under their bar, frame waiting hatched; Fig 3 mean and p99 as side-by-side bars | **kept (current)** |
+| Print-size spec | `a6aea03` | Fixed print sizes with all text at 22 pt; blue = optimized and grey = baseline in every figure; Fig 2 with frame waiting in orange and pre, queue and post merged into "Other CPU"; Fig 3 with mean bars and black p99 ticks; every number from the final run | reverted in `51dd5ff` |
+
+The user found the restyled figures (`8ac87f4`) clearer than the print-size version, so those are the poster
+figures. The print-size version stays in the git history if it is needed later. With the restyled figures,
+each figure keeps its own data source (Fig 1 final run, Fig 2 per-stage runs, Fig 3 Phase 3 session), and
+the captions in `RESULTS.md` say so.
 
 ## 11. Questions to expect at the poster
 
