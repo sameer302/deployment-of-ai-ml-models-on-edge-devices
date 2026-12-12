@@ -86,3 +86,25 @@ to overlap with. The protocol's order (O1, O2, O3, O4) was changed to O2, O4, O1
 **Deviations from the protocol (user decisions, logged).** Runs shortened to 5 s warm-up plus 20 s measured;
 accuracy recorded as a sanity note only, not a gate; ambient temperature not recorded; PCIe Gen2 test added.
 The optimized pipeline displays a 640x480 image instead of 1296x972.
+
+## Caption material for the figures
+
+Common setup (any caption or the methods box): Raspberry Pi 5 (16 GB), Hailo-8L on PCIe Gen3 x1,
+YOLOv11n HEF (batch 1, 640x640 input), OV5647 camera in 1296x972 sensor mode (full field of view, 2x2
+binned, measured 50.0 FPS), exposure fixed at 15 ms, output on an HDMI monitor. Each bar or point is the
+mean of 3 to 5 runs (5 s warm-up + 20 s measured); error bars are sd across runs. Latency is measured from
+the sensor timestamp to the frame being displayed.
+
+- **Fig 1.** Throughput of YOLOv11n on the Hailo-8L. Vendor value from the Hailo Model Zoo (Intel i5 PC host,
+  PCIe Gen3 x4, no camera). NPU alone: `hailortcli benchmark` on the Pi 5 (x1 link; 45.4 FPS when the link
+  is forced to Gen2). Live pipeline: camera to display. Dashed line: measured camera ceiling, 50 FPS.
+- **Fig 2.** Mean time per frame by stage. Readout + ISP + copy (23.3 ms) is the camera's minimum,
+  measured in a capture-only loop; buffer wait is time a ready frame waits for the pipeline. Blue: the
+  slowest processing stage (NPU, 14.9 ms = 11.5 ms hardware + host overhead). Optimized pipeline:
+  pipelined threads + ISP resize; ISP output 640x480.
+- **Fig 3.** Effect of each kept change, added in turn. O2: capture, NPU and display in separate threads.
+  O1: resize in the camera ISP instead of the CPU. Bars: mean latency; black ticks: p99. O4 (newest frame
+  only) and O3 (asynchronous NPU calls) were tested and reverted (under 1% change). All steps measured in
+  one session.
+- **Fig 3-D (optional).** YOLOv11n on the Pi 5 CPU only, fixed images (no camera), against thread count.
+  Best: NCNN 12.9 FPS, PyTorch 3.6 FPS, both at 4 threads (the core count).

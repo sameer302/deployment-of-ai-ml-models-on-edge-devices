@@ -49,6 +49,16 @@ depends on the exposure setting: with auto exposure (33 ms in this room) every m
 frame duration libcamera reports (50.0 FPS instead of 46.3 at 1296x972). This is why the ceiling is
 measured rather than read from the mode list.
 
+**All OV5647 sensor modes.** Listed FPS is what libcamera reports; measured FPS is the Phase 1D ceiling
+with our fixed 15 ms exposure.
+
+| Sensor mode | Field of view | Listed FPS | Measured FPS |
+|---|---|---|---|
+| 640x480 | near full, 4x4 binned/skipped | 62.5 | 67.5 |
+| 1296x972 (used for all live results) | full, 2x2 binned | 46.3 | 50.0 |
+| 1920x1080 | cropped centre, no binning | 32.8 | 35.4 |
+| 2592x1944 | full, full resolution | 15.6 | not measured |
+
 **Why 1296x972 was chosen.** It keeps the sensor's full field of view (2x2 binning), and its 50 FPS ceiling
 leaves room above the baseline (about 36 FPS) for the optimizations to show. At 640x480 the NPU itself
 would be close to the limit; 1920x1080 is cropped and its ceiling (35.4 FPS) is already near the baseline.
