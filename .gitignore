@@ -9,3 +9,7 @@ __pycache__/
 
 # HailoRT writes hailort.log into whatever folder a Hailo program is started from
 hailort.log
+
+# Camera sanity frame of the poster study: shows an identifiable person, kept on the Pi only (public repo).
+# See bottleneck_analysis/pi5_poster_pipeline/figures/README.md
+bottleneck_analysis/pi5_poster_pipeline/figures/sanity_frame.jpg
