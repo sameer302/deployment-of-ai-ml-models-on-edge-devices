@@ -1,0 +1,32 @@
+{
+  "args": {
+    "mode": "1920x1080",
+    "duration": 20.0,
+    "warmup": 5.0,
+    "exposure_us": 15000,
+    "gain": 6.5,
+    "out": "/home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/bottleneck_analysis/pi5_poster_pipeline/data/raw/phase1/1D_ceiling_1920x1080/run_2"
+  },
+  "exposure_us_used": 15000,
+  "frame_duration_limit_us": 30483,
+  "buffer_count": 6,
+  "first_frame_metadata": {
+    "ExposureTime": 14993,
+    "AnalogueGain": 6.5,
+    "FrameDuration": 30483,
+    "ScalerCrop": [
+      364,
+      440,
+      1928,
+      1080
+    ]
+  },
+  "temp_start": "temp=49.4'C",
+  "throttled": "throttled=0x0",
+  "frames_measured": 709,
+  "frame_shape": [
+    1080,
+    1920,
+    3
+  ]
+}

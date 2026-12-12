@@ -1,0 +1,73 @@
+Starting Measurements...
+Measuring FPS in HW-only mode
+Network yolov11n/yolov11n: 5% | 45 | FPS: 44.96 | ETA: 00:00:19
+[F[2KNetwork yolov11n/yolov11n: 10% | 91 | FPS: 45.45 | ETA: 00:00:18
+[F[2KNetwork yolov11n/yolov11n: 15% | 136 | FPS: 45.29 | ETA: 00:00:17
+[F[2KNetwork yolov11n/yolov11n: 20% | 182 | FPS: 45.45 | ETA: 00:00:16
+[F[2KNetwork yolov11n/yolov11n: 25% | 228 | FPS: 45.55 | ETA: 00:00:15
+[F[2KNetwork yolov11n/yolov11n: 30% | 273 | FPS: 45.45 | ETA: 00:00:14
+[F[2KNetwork yolov11n/yolov11n: 35% | 319 | FPS: 45.52 | ETA: 00:00:13
+[F[2KNetwork yolov11n/yolov11n: 40% | 364 | FPS: 45.45 | ETA: 00:00:12
+[F[2KNetwork yolov11n/yolov11n: 45% | 410 | FPS: 45.51 | ETA: 00:00:11
+[F[2KNetwork yolov11n/yolov11n: 50% | 455 | FPS: 45.45 | ETA: 00:00:10
+[F[2KNetwork yolov11n/yolov11n: 55% | 501 | FPS: 45.50 | ETA: 00:00:09
+[F[2KNetwork yolov11n/yolov11n: 60% | 547 | FPS: 45.54 | ETA: 00:00:08
+[F[2KNetwork yolov11n/yolov11n: 65% | 592 | FPS: 45.49 | ETA: 00:00:07
+[F[2KNetwork yolov11n/yolov11n: 70% | 638 | FPS: 45.53 | ETA: 00:00:06
+[F[2KNetwork yolov11n/yolov11n: 75% | 683 | FPS: 45.49 | ETA: 00:00:05
+[F[2KNetwork yolov11n/yolov11n: 80% | 729 | FPS: 45.52 | ETA: 00:00:04
+[F[2KNetwork yolov11n/yolov11n: 85% | 774 | FPS: 45.48 | ETA: 00:00:03
+[F[2KNetwork yolov11n/yolov11n: 90% | 820 | FPS: 45.51 | ETA: 00:00:02
+[F[2KNetwork yolov11n/yolov11n: 95% | 866 | FPS: 45.53 | ETA: 00:00:01
+[F[2KNetwork yolov11n/yolov11n: 100% | 910 | FPS: 45.45 | ETA: 00:00:00
+[F[2KNetwork yolov11n/yolov11n: 100% | 910 | FPS: 45.43 | ETA: 00:00:00
+Measuring FPS (and Power on supported platforms) in streaming mode
+Network yolov11n/yolov11n: 5% | 45 | FPS: 44.96 | ETA: 00:00:19
+[F[2KNetwork yolov11n/yolov11n: 10% | 91 | FPS: 45.45 | ETA: 00:00:18
+[F[2KNetwork yolov11n/yolov11n: 15% | 136 | FPS: 45.29 | ETA: 00:00:17
+[F[2KNetwork yolov11n/yolov11n: 20% | 182 | FPS: 45.46 | ETA: 00:00:16
+[F[2KNetwork yolov11n/yolov11n: 25% | 227 | FPS: 45.36 | ETA: 00:00:15
+[F[2KNetwork yolov11n/yolov11n: 30% | 273 | FPS: 45.46 | ETA: 00:00:14
+[F[2KNetwork yolov11n/yolov11n: 35% | 318 | FPS: 45.38 | ETA: 00:00:13
+[F[2KNetwork yolov11n/yolov11n: 40% | 364 | FPS: 45.45 | ETA: 00:00:12
+[F[2KNetwork yolov11n/yolov11n: 45% | 410 | FPS: 45.51 | ETA: 00:00:11
+[F[2KNetwork yolov11n/yolov11n: 50% | 455 | FPS: 45.45 | ETA: 00:00:10
+[F[2KNetwork yolov11n/yolov11n: 55% | 501 | FPS: 45.50 | ETA: 00:00:09
+[F[2KNetwork yolov11n/yolov11n: 60% | 546 | FPS: 45.45 | ETA: 00:00:08
+[F[2KNetwork yolov11n/yolov11n: 65% | 592 | FPS: 45.49 | ETA: 00:00:07
+[F[2KNetwork yolov11n/yolov11n: 70% | 637 | FPS: 45.45 | ETA: 00:00:06
+[F[2KNetwork yolov11n/yolov11n: 75% | 683 | FPS: 45.49 | ETA: 00:00:05
+[F[2KNetwork yolov11n/yolov11n: 80% | 729 | FPS: 45.52 | ETA: 00:00:04
+[F[2KNetwork yolov11n/yolov11n: 85% | 774 | FPS: 45.48 | ETA: 00:00:03
+[F[2KNetwork yolov11n/yolov11n: 90% | 820 | FPS: 45.51 | ETA: 00:00:02
+[F[2KNetwork yolov11n/yolov11n: 95% | 865 | FPS: 45.48 | ETA: 00:00:01
+[F[2KNetwork yolov11n/yolov11n: 100% | 910 | FPS: 45.45 | ETA: 00:00:00
+[F[2KNetwork yolov11n/yolov11n: 100% | 910 | FPS: 45.43 | ETA: 00:00:00
+Measuring HW Latency
+Network yolov11n/yolov11n: 5% | 43 | HW Latency: 19.76 ms | ETA: 00:00:19
+[F[2KNetwork yolov11n/yolov11n: 10% | 87 | HW Latency: 19.76 ms | ETA: 00:00:18
+[F[2KNetwork yolov11n/yolov11n: 15% | 131 | HW Latency: 19.76 ms | ETA: 00:00:17
+[F[2KNetwork yolov11n/yolov11n: 20% | 175 | HW Latency: 19.76 ms | ETA: 00:00:16
+[F[2KNetwork yolov11n/yolov11n: 25% | 219 | HW Latency: 19.76 ms | ETA: 00:00:15
+[F[2KNetwork yolov11n/yolov11n: 30% | 263 | HW Latency: 19.76 ms | ETA: 00:00:14
+[F[2KNetwork yolov11n/yolov11n: 35% | 307 | HW Latency: 19.76 ms | ETA: 00:00:13
+[F[2KNetwork yolov11n/yolov11n: 40% | 351 | HW Latency: 19.76 ms | ETA: 00:00:12
+[F[2KNetwork yolov11n/yolov11n: 45% | 395 | HW Latency: 19.76 ms | ETA: 00:00:11
+[F[2KNetwork yolov11n/yolov11n: 50% | 439 | HW Latency: 19.76 ms | ETA: 00:00:10
+[F[2KNetwork yolov11n/yolov11n: 55% | 483 | HW Latency: 19.76 ms | ETA: 00:00:09
+[F[2KNetwork yolov11n/yolov11n: 60% | 527 | HW Latency: 19.76 ms | ETA: 00:00:08
+[F[2KNetwork yolov11n/yolov11n: 65% | 571 | HW Latency: 19.76 ms | ETA: 00:00:07
+[F[2KNetwork yolov11n/yolov11n: 70% | 614 | HW Latency: 19.76 ms | ETA: 00:00:06
+[F[2KNetwork yolov11n/yolov11n: 75% | 658 | HW Latency: 19.76 ms | ETA: 00:00:05
+[F[2KNetwork yolov11n/yolov11n: 80% | 702 | HW Latency: 19.76 ms | ETA: 00:00:04
+[F[2KNetwork yolov11n/yolov11n: 85% | 746 | HW Latency: 19.76 ms | ETA: 00:00:03
+[F[2KNetwork yolov11n/yolov11n: 90% | 790 | HW Latency: 19.76 ms | ETA: 00:00:02
+[F[2KNetwork yolov11n/yolov11n: 95% | 834 | HW Latency: 19.76 ms | ETA: 00:00:01
+[F[2KNetwork yolov11n/yolov11n: 100% | 877 | HW Latency: 19.76 ms | ETA: 00:00:00
+
+=======
+Summary
+=======
+FPS     (hw_only)                 = 45.426
+        (streaming)               = 45.4268
+Latency (hw)                      = 19.7614 ms

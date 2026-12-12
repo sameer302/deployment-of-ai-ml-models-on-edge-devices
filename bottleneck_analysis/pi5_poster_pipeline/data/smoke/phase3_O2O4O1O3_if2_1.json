@@ -1,0 +1,80 @@
+{
+  "args": {
+    "hef": "/home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/aiml_models/pre-built_models/vision/object_detection/hailo8l_npu/yolov11n.hef",
+    "mode": "1296x972",
+    "resize": "isp",
+    "threads": "pipelined",
+    "npu": "async",
+    "inflight": 2,
+    "qsize": 2,
+    "buffers": 3,
+    "latest_only": true,
+    "sink": "display",
+    "instrument": "heavy",
+    "duration": 10.0,
+    "warmup": 3.0,
+    "exposure_us": 15000,
+    "gain": 6.5,
+    "conf": 0.25,
+    "save_frame": null,
+    "out": "data/smoke/phase3_O2O4O1O3_if2_1"
+  },
+  "hef_path": "aiml_models/pre-built_models/vision/object_detection/hailo8l_npu/yolov11n.hef",
+  "camera": {
+    "sensor_mode": [
+      1296,
+      972
+    ],
+    "main_size": [
+      640,
+      480
+    ],
+    "buffer_count": 3,
+    "frame_duration_limit_us": 21581,
+    "first_frame_metadata": {
+      "ExposureTime": 14994,
+      "AnalogueGain": 6.5,
+      "DigitalGain": 1.000356674194336,
+      "FrameDuration": 21581,
+      "ScalerCrop": [
+        16,
+        6,
+        2592,
+        1944
+      ],
+      "Lux": 65.08989715576172,
+      "frame_shape": [
+        480,
+        640,
+        3
+      ],
+      "recv_minus_sensor_ms": 22.110826
+    }
+  },
+  "letterbox": {
+    "nw": 640,
+    "nh": 480,
+    "top": 80,
+    "left": 0,
+    "bottom": 80,
+    "right": 0
+  },
+  "hailo_output": {
+    "name": "yolov11n/yolov8_nms_postprocess",
+    "shape": [
+      40080
+    ]
+  },
+  "temp_start": "temp=52.7'C",
+  "temp_end": "temp=53.2'C",
+  "throttled": "throttled=0x0",
+  "frames_captured_total": 642,
+  "frames_shown_total": 640,
+  "frames_measured": 502,
+  "frames_not_shown_near_window": 2,
+  "latest_slot_dropped": 0,
+  "errors": [],
+  "t_start_ns": 1072344663638,
+  "t_meas_ns": 1075344663638,
+  "t_end_ns": 1085344663638
+}

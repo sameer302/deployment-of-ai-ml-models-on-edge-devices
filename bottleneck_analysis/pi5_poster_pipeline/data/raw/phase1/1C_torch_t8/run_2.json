@@ -1,0 +1,22 @@
+{
+  "args": {
+    "backend": "torch",
+    "threads": 8,
+    "duration": 20.0,
+    "warmup": 5.0,
+    "out": "/home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/bottleneck_analysis/pi5_poster_pipeline/data/raw/phase1/1C_torch_t8/run_2"
+  },
+  "backend_version": "torch 2.12.0+cu130",
+  "inputs": [
+    "bus.jpg",
+    "zidane.jpg"
+  ],
+  "torch_threads": [
+    8,
+    1
+  ],
+  "temp_start": "temp=50.5'C",
+  "temp_end": "temp=56.5'C",
+  "throttled": "throttled=0x0",
+  "iterations_measured": 62
+}

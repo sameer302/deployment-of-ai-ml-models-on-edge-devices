@@ -1,0 +1,22 @@
+batch phase3 started 20261211_234810
+governor: performance 
+pcie: 8.0 GT/s PCIe x1
+temp=49.4'C throttled=0x0 arm=frequency(0)=2400027136
+hef sha256: 93396b9c1a7f8afb9b2dd9e4b50dcb30d1dcec6e6b88eb1cc03b3e4afc0bb4fa
+processes (top 15 by CPU):
+%CPU %MEM COMMAND
+ 0.0  0.2 tailscaled
+ 0.0  0.6 labwc
+ 0.0  0.0 kworker/u17:0-brcmf_wq/mmc1:0001:1
+ 0.0  0.2 containerd
+ 0.0  0.3 wf-panel-pi
+ 0.0  0.5 dockerd
+ 0.0  0.0 sshd-session
+ 0.0  0.3 pcmanfm
+ 0.0  0.0 kworker/0:0-events
+ 0.0  0.1 NetworkManager
+ 0.0  0.0 kworker/0:2-events
+ 0.0  0.0 systemd
+ 0.0  0.0 dbus-daemon
+ 0.0  0.0 kworker/u16:3-kvfree_rcu_reclaim
+ 0.0  0.1 systemd-journal

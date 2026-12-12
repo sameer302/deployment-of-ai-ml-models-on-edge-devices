@@ -1,0 +1,4 @@
+time,variant,run,temp_before_c,throttled_before,throttled_after,exit_code,status
+2026-12-11T20:14:52+05:30,1B_npu_only_gen2,1,46.6,0x0,0x0,0,ok
+2026-12-11T20:15:53+05:30,1B_npu_only_gen2,2,49.9,0x0,0x0,0,ok
+2026-12-11T20:16:53+05:30,1B_npu_only_gen2,3,49.9,0x0,0x0,0,ok

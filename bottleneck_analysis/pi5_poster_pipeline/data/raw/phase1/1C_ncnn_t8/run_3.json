@@ -1,0 +1,19 @@
+{
+  "args": {
+    "backend": "ncnn",
+    "threads": 8,
+    "duration": 20.0,
+    "warmup": 5.0,
+    "out": "/home/sameer/Desktop/Edge_AI/Deployment-of-AI-ML-Models-on-Edge-Devices/bottleneck_analysis/pi5_poster_pipeline/data/raw/phase1/1C_ncnn_t8/run_3"
+  },
+  "backend_version": "ncnn 1.0.20260114",
+  "inputs": [
+    "bus.jpg",
+    "zidane.jpg"
+  ],
+  "torch_threads": null,
+  "temp_start": "temp=51.6'C",
+  "temp_end": "temp=58.7'C",
+  "throttled": "throttled=0x0",
+  "iterations_measured": 219
+}
