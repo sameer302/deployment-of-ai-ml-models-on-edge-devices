@@ -344,3 +344,9 @@ latency bars (grey, grey, blue) with black p99 ticks, % change on final bars, x 
 "+ O1 ISP resize". Consistency: Fig 1 and Fig 3 baseline/final now from the final run (64.5 / 74.7 ->
 45.0 / 47.3 ms); Fig 3's O2 step from phase3; Fig 2 from the heavy (per-stage) runs, totals 64.8 / 44.8,
 stated in the caption material (RESULTS.md). Fig 3-D unchanged.
+
+### Figures reverted (user, 2026-12-12)
+The print-size / 22 pt version (commit a6aea03) was reverted: `scripts/plots.py`, `figures/fig1-3.*` and
+`figures/README.md` restored from commit 8ac87f4 (10-12 pt at 24 cm, per-stage colours in Fig 2, mean and
+p99 side-by-side bars in Fig 3, Fig 3 all from Phase 3). The user found the earlier figures better.
+Captions and the number-consistency note in RESULTS.md and DISCUSSION_NOTES.md updated to match.
